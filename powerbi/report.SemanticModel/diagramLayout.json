@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 472.38999923881556,
+            "y": 714.81726536901544
+          },
+          "nodeIndex": "dwh Dim_Country",
+          "nodeLineageTag": "a7df01c9-967e-487a-a839-56965dc0c655",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 669,
+            "y": 9
+          },
+          "nodeIndex": "dwh Dim_Currency",
+          "nodeLineageTag": "4d82f347-ba70-4350-b92f-8d2cdf1d7d23",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 335.93572994368515,
+            "y": 0
+          },
+          "nodeIndex": "dwh Dim_Date",
+          "nodeLineageTag": "5d2aae75-8059-485b-9c40-6bcbc4bbbc24",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1020.4603823232264,
+            "y": 399.25
+          },
+          "nodeIndex": "dwh Fact_Exchange_Rates",
+          "nodeLineageTag": "10aa1d5c-378e-4195-a8a3-bcda88cb4a8d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 91.433750430777877,
+            "y": 398.64499860028195
+          },
+          "nodeIndex": "dwh Fact_Fuel_Prices",
+          "nodeLineageTag": "232c21fe-a4d1-43d8-af5f-80f0ce07a4f7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 68.766151036252239,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

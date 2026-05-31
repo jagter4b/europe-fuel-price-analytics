@@ -1,0 +1,1712 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/31/2026 5:50:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-UCKMQTL"
+  DTS:CreatorName="DESKTOP-UCKMQTL\Mahmoud"
+  DTS:DTSID="{9644CCD7-3E18-450D-A145-C18DD188AA68}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="staging_fact_fuel_prices"
+  DTS:PackageType="5"
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{7CAAEB5A-AAAE-4C13-8B97-C6B476EDF1F8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Fuel_Prices_without_Taxes.csv 1]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{53741987-f400-4dce-9d9c-6309225cc1ea}"
+      DTS:ObjectName="Fuel_Prices_without_Taxes.csv 1">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::SourceFolder]+ @[User::DynamicFileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowsToSkip="1"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\Mahmoud\Desktop\projects\fuel_price_europe\filesCreation\Fuel_Prices_WO_taxes_AT.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CountryCode"
+              DTS:DTSID="{BDD0A16A-904F-4178-888D-73151503F02A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CalendarDate"
+              DTS:DTSID="{8EE6DEBE-1C9F-49E6-8F13-AB6F0BF7C157}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="14"
+              DTS:DataScale="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Exchange_Rate_To_Euro"
+              DTS:DTSID="{7A636820-3DCA-402C-94E4-637D2EE9C2F7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="14"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Petrol"
+              DTS:DTSID="{3C7CFF1C-C209-44F9-BFB2-684C579FE03D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="14"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Diesel"
+              DTS:DTSID="{CEDB335B-8D69-4461-800B-B3E69C1260D3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Fuel_Prices_WITH_Taxes.csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{E7377D56-0FDE-4591-9C86-594E6DA309C2}"
+      DTS:ObjectName="Fuel_Prices_WITH_Taxes.csv">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::SourceFolder]+ @[User::DynamicFileName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowsToSkip="1"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\Mahmoud\Desktop\projects\fuel_price_europe\filesCreation\Fuel_Prices_WO_taxes_AT.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="[CountryCode]"
+              DTS:DTSID="{5854203C-AF2F-4371-A713-B5BBB61D656E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="[CalendarDate]"
+              DTS:DTSID="{205C75C1-95DE-47FA-B805-BACC463738E3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="14"
+              DTS:DataScale="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Exchange_Rate_To_Euro"
+              DTS:DTSID="{6B64CF2B-65B5-4EF3-931A-108D55491E7D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="14"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Petrol_With_Taxes"
+              DTS:DTSID="{2302ABF8-3FB7-4A73-8F42-957052E69DEB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="14"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Diesel_With_Taxes"
+              DTS:DTSID="{7B770BEB-6BEA-4C8B-8E04-C594D91C2DA4}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FED5F60A-D8F7-41F4-A8AE-5613F96D78A6}"
+      DTS:ObjectName="LocalHost.EuroFuelAnalytics_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=EuroFuelAnalytics_DW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-staging_fuel_prices-{FED5F60A-D8F7-41F4-A8AE-5613F96D78A6}LocalHost.EuroFuelAnalytics_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0C250FD4-4972-47C8-9DFF-6978404FF6EE}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DynamicFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">Fuel_Prices_WO_taxes_AT.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CEE2D1C5-CACC-437D-88FD-5614A3E6AA9A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\Mahmoud\Desktop\projects\fuel_price_europe\filesCreation\</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SEQ - fuel prices with taxes"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{A11BD6A1-3E15-4CE6-AD8F-CEAD5F4FB101}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ - fuel prices with taxes">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes"
+          DTS:CreationName="STOCK:FOREACHLOOP"
+          DTS:Description="Foreach Loop Container"
+          DTS:DTSID="{86C0F2AA-C9BC-4F18-83C0-6CDF30D24D6A}"
+          DTS:ExecutableType="STOCK:FOREACHLOOP"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="For each file - fuel price with taxes">
+          <DTS:ForEachEnumerator
+            DTS:CreationName="Microsoft.ForEachFileEnumerator"
+            DTS:DTSID="{89A62EA1-5990-45E7-A231-F028EFF23C81}"
+            DTS:ObjectName="{89A62EA1-5990-45E7-A231-F028EFF23C81}">
+            <DTS:ObjectData>
+              <ForEachFileEnumeratorProperties>
+                <FEFEProperty
+                  Folder="C:\Users\Mahmoud\Desktop\projects\fuel_price_europe\filesCreation" />
+                <FEFEProperty
+                  FileSpec="Fuel_Prices_WITH_Taxes_*.csv" />
+                <FEFEProperty
+                  FileNameRetrievalType="1" />
+                <FEFEProperty
+                  Recurse="0" />
+              </ForEachFileEnumeratorProperties>
+            </DTS:ObjectData>
+          </DTS:ForEachEnumerator>
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="Data Flow Task"
+              DTS:DTSID="{E07F9F60-E846-4B41-923D-614ED854A831}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Data Flow - staging fact fuel prices with taxes"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <pipeline
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column"
+                      componentClassID="Microsoft.DerivedColumn"
+                      contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                      name="Derived Column"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Inputs[Derived Column Input]"
+                          description="Input to the Derived Column Transformation"
+                          name="Derived Column Input">
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output]"
+                          description="Default Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          name="Derived Column Output"
+                          synchronousInputId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]"
+                              name="[SourceSystem]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)@[User::DynamicFileName]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)@[User::DynamicFileName]</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]"
+                              name="[UpdatedBy]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)@[System::UserName]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)@[System::UserName]</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Error Output]"
+                          description="Error Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Derived Column Error Output"
+                          synchronousInputId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source"
+                      componentClassID="Microsoft.FlatFileSource"
+                      contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Flat File Source"
+                      localeId="1033"
+                      name="Flat File Source"
+                      usesDispositions="true"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether zero-length columns are treated as null."
+                          name="RetainNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                          name="FileNameColumnName"></property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Connections[FlatFileConnection]"
+                          connectionManagerID="Package.ConnectionManagers[Fuel_Prices_WITH_Taxes.csv]"
+                          connectionManagerRefId="Package.ConnectionManagers[Fuel_Prices_WITH_Taxes.csv]"
+                          name="FlatFileConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output]"
+                          name="Flat File Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CountryCode]]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[[CountryCode]]"
+                              length="2"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CountryCode]]"
+                              name="[CountryCode]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CalendarDate]]"
+                              dataType="dbDate"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[[CalendarDate]]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CalendarDate]]"
+                              name="[CalendarDate]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]"
+                              name="Exchange_Rate_To_Euro"
+                              scale="5"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol_With_Taxes]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Petrol_With_Taxes]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol_With_Taxes]"
+                              name="Petrol_With_Taxes"
+                              scale="2"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel_With_Taxes]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diesel_With_Taxes]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel_With_Taxes]"
+                              name="Diesel_With_Taxes"
+                              scale="2"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[[CountryCode]]"
+                              dataType="wstr"
+                              length="2"
+                              name="[CountryCode]" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[[CalendarDate]]"
+                              dataType="dbDate"
+                              name="[CalendarDate]" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                              dataType="decimal"
+                              name="Exchange_Rate_To_Euro"
+                              scale="5" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Petrol_With_Taxes]"
+                              dataType="decimal"
+                              name="Petrol_With_Taxes"
+                              scale="2" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diesel_With_Taxes]"
+                              dataType="decimal"
+                              name="Diesel_With_Taxes"
+                              scale="2" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output]"
+                          isErrorOut="true"
+                          name="Flat File Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              codePage="1252"
+                              dataType="text"
+                              description="Flat File Source Error Output Column"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              name="Flat File Source Error Output Column" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="OLE DB Destination"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[staging].[Fact_Fuel_Prices_With_Taxes]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1252</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">0</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">2147483647</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                          connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Exchange_Rate_To_Euro]"
+                              cachedDataType="decimal"
+                              cachedName="Exchange_Rate_To_Euro"
+                              cachedScale="5"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Petrol_With_Taxes]"
+                              cachedDataType="decimal"
+                              cachedName="Petrol_With_Taxes"
+                              cachedScale="2"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_With_Taxes]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol_With_Taxes]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Diesel_With_Taxes]"
+                              cachedDataType="decimal"
+                              cachedName="Diesel_With_Taxes"
+                              cachedScale="2"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_With_Taxes]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel_With_Taxes]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[CountryCode]]"
+                              cachedDataType="wstr"
+                              cachedLength="2"
+                              cachedName="[CountryCode]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryCode]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CountryCode]]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[CalendarDate]]"
+                              cachedDataType="dbDate"
+                              cachedName="[CalendarDate]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CalendarDate]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output].Columns[[CalendarDate]]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[SourceSystem]]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="[SourceSystem]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[UpdatedBy]]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="[UpdatedBy]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryCode]"
+                              dataType="wstr"
+                              length="2"
+                              name="CountryCode" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CalendarDate]"
+                              dataType="wstr"
+                              length="10"
+                              name="CalendarDate" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                              dataType="numeric"
+                              name="Exchange_Rate_To_Euro"
+                              precision="10"
+                              scale="5" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_With_Taxes]"
+                              dataType="numeric"
+                              name="Petrol_With_Taxes"
+                              precision="10"
+                              scale="2" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_With_Taxes]"
+                              dataType="numeric"
+                              name="Diesel_With_Taxes"
+                              precision="10"
+                              scale="2" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreationDate]"
+                              dataType="dbTimeStamp"
+                              name="CreationDate" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                              dataType="wstr"
+                              length="100"
+                              name="SourceSystem" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                              dataType="wstr"
+                              length="100"
+                              name="UpdatedBy" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes.Paths[Derived Column Output]"
+                      endId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      name="Derived Column Output"
+                      startId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Outputs[Derived Column Output]" />
+                    <path
+                      refId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes.Paths[Flat File Source Output]"
+                      endId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column.Inputs[Derived Column Input]"
+                      name="Flat File Source Output"
+                      startId="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source.Outputs[Flat File Source Output]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:ForEachVariableMappings>
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{54110D1E-B2C9-4593-92EF-A469316D8B28}"
+              DTS:ObjectName="{54110D1E-B2C9-4593-92EF-A469316D8B28}"
+              DTS:ValueIndex="0"
+              DTS:VariableName="User::DynamicFileName" />
+          </DTS:ForEachVariableMappings>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - fuel prices with taxes\SQL - Truncate Staging table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{AE9E7367-404B-4D92-BDA4-85AA45711914}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Truncate Staging table"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{FED5F60A-D8F7-41F4-A8AE-5613F96D78A6}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE &#xA;[EuroFuelAnalytics_DW].[staging].[Fact_Fuel_Prices_With_Taxes]; " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ - fuel prices with taxes.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{054E9DA0-FB20-4BED-8B76-E5EADE14D028}"
+          DTS:From="Package\SEQ - fuel prices with taxes\SQL - Truncate Staging table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ - fuel prices without taxes"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{348dbcf8-924d-4940-95d2-a6e0e70ccab2}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ - fuel prices without taxes">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes"
+          DTS:CreationName="STOCK:FOREACHLOOP"
+          DTS:Description="Foreach Loop Container"
+          DTS:DTSID="{6f0ff7c5-4868-4b0c-bf04-6b0fe33928a0}"
+          DTS:ExecutableType="STOCK:FOREACHLOOP"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="For each file - fuel price without taxes">
+          <DTS:ForEachEnumerator
+            DTS:CreationName="Microsoft.ForEachFileEnumerator"
+            DTS:DTSID="{6068ee5b-e9a2-4a75-b311-766e825d5741}"
+            DTS:ObjectName="{89A62EA1-5990-45E7-A231-F028EFF23C81}">
+            <DTS:ObjectData>
+              <ForEachFileEnumeratorProperties>
+                <FEFEProperty
+                  Folder="C:\Users\Mahmoud\Desktop\projects\fuel_price_europe\filesCreation" />
+                <FEFEProperty
+                  FileSpec="Fuel_Prices_WO_taxes_*.csv" />
+                <FEFEProperty
+                  FileNameRetrievalType="1" />
+                <FEFEProperty
+                  Recurse="0" />
+              </ForEachFileEnumeratorProperties>
+            </DTS:ObjectData>
+          </DTS:ForEachEnumerator>
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="Data Flow Task"
+              DTS:DTSID="{2843e371-0c0e-482f-a01f-2073389df387}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Data Flow - staging fact fuel prices without taxes"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <pipeline
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column"
+                      componentClassID="Microsoft.DerivedColumn"
+                      contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                      name="Derived Column"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Inputs[Derived Column Input]"
+                          description="Input to the Derived Column Transformation"
+                          name="Derived Column Input">
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output]"
+                          description="Default Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          name="Derived Column Output"
+                          synchronousInputId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]"
+                              name="[SourceSystem]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)@[User::DynamicFileName]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)@[User::DynamicFileName]</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]"
+                              name="[UpdatedBy]"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)@[System::UserName]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)@[System::UserName]</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Error Output]"
+                          description="Error Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Derived Column Error Output"
+                          synchronousInputId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source"
+                      componentClassID="Microsoft.FlatFileSource"
+                      contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Flat File Source"
+                      localeId="1033"
+                      name="Flat File Source"
+                      usesDispositions="true"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether zero-length columns are treated as null."
+                          name="RetainNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                          name="FileNameColumnName"></property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Connections[FlatFileConnection]"
+                          connectionManagerID="Package.ConnectionManagers[Fuel_Prices_without_Taxes.csv 1]"
+                          connectionManagerRefId="Package.ConnectionManagers[Fuel_Prices_without_Taxes.csv 1]"
+                          name="FlatFileConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output]"
+                          name="Flat File Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]"
+                              name="Exchange_Rate_To_Euro"
+                              scale="5"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CountryCode]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CountryCode]"
+                              length="2"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CountryCode]"
+                              name="CountryCode"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CalendarDate]"
+                              dataType="dbDate"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CalendarDate]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CalendarDate]"
+                              name="CalendarDate"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Petrol]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol]"
+                              name="Petrol"
+                              scale="2"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel]"
+                              dataType="decimal"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diesel]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel]"
+                              name="Diesel"
+                              scale="2"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                              dataType="decimal"
+                              name="Exchange_Rate_To_Euro"
+                              scale="5" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CountryCode]"
+                              dataType="wstr"
+                              length="2"
+                              name="CountryCode" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CalendarDate]"
+                              dataType="dbDate"
+                              name="CalendarDate" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Petrol]"
+                              dataType="decimal"
+                              name="Petrol"
+                              scale="2" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Diesel]"
+                              dataType="decimal"
+                              name="Diesel"
+                              scale="2" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output]"
+                          isErrorOut="true"
+                          name="Flat File Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              codePage="1252"
+                              dataType="text"
+                              description="Flat File Source Error Output Column"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              name="Flat File Source Error Output Column" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="OLE DB Destination"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[staging].[Fact_Fuel_Prices_WO_Taxes]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1252</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">0</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">2147483647</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                          connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Exchange_Rate_To_Euro]"
+                              cachedDataType="decimal"
+                              cachedName="Exchange_Rate_To_Euro"
+                              cachedScale="5"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Exchange_Rate_To_Euro]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CountryCode]"
+                              cachedDataType="wstr"
+                              cachedLength="2"
+                              cachedName="CountryCode"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryCode]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CountryCode]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CalendarDate]"
+                              cachedDataType="dbDate"
+                              cachedName="CalendarDate"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CalendarDate]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[CalendarDate]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[SourceSystem]]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="[SourceSystem]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[SourceSystem]]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[[UpdatedBy]]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="[UpdatedBy]"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output].Columns[[UpdatedBy]]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Petrol]"
+                              cachedDataType="decimal"
+                              cachedName="Petrol"
+                              cachedScale="2"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_Wo_Taxes]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Petrol]" />
+                            <inputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Diesel]"
+                              cachedDataType="decimal"
+                              cachedName="Diesel"
+                              cachedScale="2"
+                              externalMetadataColumnId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_Wo_Taxes]"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output].Columns[Diesel]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryCode]"
+                              dataType="wstr"
+                              length="2"
+                              name="CountryCode" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CalendarDate]"
+                              dataType="wstr"
+                              length="10"
+                              name="CalendarDate" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                              dataType="numeric"
+                              name="Exchange_Rate_To_Euro"
+                              precision="10"
+                              scale="5" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreationDate]"
+                              dataType="dbTimeStamp"
+                              name="CreationDate" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                              dataType="wstr"
+                              length="100"
+                              name="SourceSystem" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                              dataType="wstr"
+                              length="100"
+                              name="UpdatedBy" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_Wo_Taxes]"
+                              dataType="numeric"
+                              name="Petrol_Wo_Taxes"
+                              precision="10"
+                              scale="2" />
+                            <externalMetadataColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_Wo_Taxes]"
+                              dataType="numeric"
+                              name="Diesel_Wo_Taxes"
+                              precision="10"
+                              scale="2" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes.Paths[Derived Column Output]"
+                      endId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      name="Derived Column Output"
+                      startId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Outputs[Derived Column Output]" />
+                    <path
+                      refId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes.Paths[Flat File Source Output]"
+                      endId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column.Inputs[Derived Column Input]"
+                      name="Flat File Source Output"
+                      startId="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source.Outputs[Flat File Source Output]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:ForEachVariableMappings>
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{9B0AFCDA-1C5D-4C89-B662-83A80A25F529}"
+              DTS:ObjectName="{9B0AFCDA-1C5D-4C89-B662-83A80A25F529}"
+              DTS:ValueIndex="0"
+              DTS:VariableName="User::DynamicFileName" />
+          </DTS:ForEachVariableMappings>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - fuel prices without taxes\SQL - Truncate Staging table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{f1f78391-df63-4124-9599-f04955e9846a}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Truncate Staging table"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{FED5F60A-D8F7-41F4-A8AE-5613F96D78A6}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE &#xA;[EuroFuelAnalytics_DW].[staging].[Fact_Fuel_Prices_WO_Taxes]; " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ - fuel prices without taxes.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{22fb7ccf-baa4-417a-96af-d93442701463}"
+          DTS:From="Package\SEQ - fuel prices without taxes\SQL - Truncate Staging table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{9D55ACFF-F1C2-40FF-9E08-777B6AA599D2}"
+      DTS:From="Package\SEQ - fuel prices with taxes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SEQ - fuel prices without taxes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="294,42"
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes"
+          TopLeft="14.7857142857143,13" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="343,123"
+          Size="343,166"
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes"
+          TopLeft="5.5,107.5" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\SEQ - fuel prices with taxes\SQL - Truncate Staging table"
+          TopLeft="76.5,5.5" />
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices with taxes.PrecedenceConstraints[Constraint]"
+          TopLeft="193,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16,60"
+              Start="0,0"
+              End="-16,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-12,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12,30"
+                    Point2="-16,30"
+                    Point3="-16,34" />
+                  <mssgle:LineSegment
+                    End="-16,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="355,328"
+          Size="355,371"
+          Id="Package\SEQ - fuel prices with taxes"
+          TopLeft="66.4285714285714,32.8571428571428" />
+        <NodeLayout
+          Size="310,42"
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes"
+          TopLeft="14.7857142857143,13" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="343,123"
+          Size="343,166"
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes"
+          TopLeft="5.5,107.5" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\SEQ - fuel prices without taxes\SQL - Truncate Staging table"
+          TopLeft="76.5,5.5" />
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices without taxes.PrecedenceConstraints[Constraint]"
+          TopLeft="193,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16,60"
+              Start="0,0"
+              End="-16,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-12,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12,30"
+                    Point2="-16,30"
+                    Point3="-16,34" />
+                  <mssgle:LineSegment
+                    End="-16,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="354,329"
+          Size="354,372"
+          Id="Package\SEQ - fuel prices without taxes"
+          TopLeft="547.846153846154,25.0769230769231" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="421.428571428571,214.717032967033">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="126.417582417583,0"
+              Start="0,0"
+              End="118.917582417583,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="118.917582417583,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Derived Column"
+          TopLeft="215.833333333333,207.666666666667" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination"
+          TopLeft="208.833333333333,318.833333333333" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\Flat File Source"
+          TopLeft="204,66.5" />
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes.Paths[Flat File Source Output]"
+          TopLeft="279.5,108.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.3333333333333,99.1666666666667"
+              Start="0,0"
+              End="13.3333333333333,91.6666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.5833333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.5833333333333"
+                    Point2="0,49.5833333333333"
+                    Point3="4,49.5833333333333" />
+                  <mssgle:LineSegment
+                    End="9.33333333333331,49.5833333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.33333333333331,49.5833333333333"
+                    Point2="13.3333333333333,49.5833333333333"
+                    Point3="13.3333333333333,53.5833333333333" />
+                  <mssgle:LineSegment
+                    End="13.3333333333333,91.6666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8.78692708333334,54.5833333333333,30.9071875,9.568359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes.Paths[Derived Column Output]"
+          TopLeft="293.583333333333,249.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69.1666666666666"
+              Start="0,0"
+              End="0,61.6666666666666">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.6666666666666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-15.45359375,26.0491536458333,30.9071875,9.568359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ - fuel prices with taxes\For each file - fuel price with taxes\Data Flow - staging fact fuel prices with taxes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Derived Column"
+          TopLeft="215.833333333333,207.666666666667" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination"
+          TopLeft="208.833333333333,318.833333333333" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\Flat File Source"
+          TopLeft="204,66.5" />
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes.Paths[Flat File Source Output]"
+          TopLeft="279.5,108.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.3333333333333,99.1666666666667"
+              Start="0,0"
+              End="13.3333333333333,91.6666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.5833333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.5833333333333"
+                    Point2="0,49.5833333333333"
+                    Point3="4,49.5833333333333" />
+                  <mssgle:LineSegment
+                    End="9.33333333333331,49.5833333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.33333333333331,49.5833333333333"
+                    Point2="13.3333333333333,49.5833333333333"
+                    Point3="13.3333333333333,53.5833333333333" />
+                  <mssgle:LineSegment
+                    End="13.3333333333333,91.6666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes.Paths[Derived Column Output]"
+          TopLeft="293.583333333333,249.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69.1666666666666"
+              Start="0,0"
+              End="0,61.6666666666666">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.6666666666666" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ - fuel prices without taxes\For each file - fuel price without taxes\Data Flow - staging fact fuel prices without taxes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

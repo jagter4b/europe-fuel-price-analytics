@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dwh Dim_Country","dwh Dim_Currency","dwh Dim_Date","dwh Fact_Exchange_Rates","dwh Fact_Fuel_Prices"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dwh Dim_Country'
+ref table DateTableTemplate_c9c292e8-333e-4695-a4c8-63ec3da5e1f0
+ref table LocalDateTable_2d68add0-8ec4-4899-95c4-fad654a9e369
+ref table LocalDateTable_189948b0-afea-4100-91b6-f65d458c1936
+ref table 'dwh Dim_Currency'
+ref table LocalDateTable_8f3dad31-89c5-40d7-90be-8e60e4dea1b0
+ref table LocalDateTable_de8d97cd-eb8c-4136-b13a-8558b4656cfc
+ref table 'dwh Dim_Date'
+ref table LocalDateTable_f3a48a1a-97db-4074-bca6-0d15cd0b2632
+ref table LocalDateTable_180e2586-5b9a-4248-a9d5-6f85fc8aea4a
+ref table LocalDateTable_b4be45a3-ffe0-48c3-a428-1f8f8cf0cce4
+ref table 'dwh Fact_Exchange_Rates'
+ref table LocalDateTable_aae9be55-a54f-493b-9a7d-a3d93d6c8f8a
+ref table LocalDateTable_c6b28965-a881-4ba0-be4d-bacfe029c536
+ref table 'dwh Fact_Fuel_Prices'
+ref table LocalDateTable_6711857b-09c8-4d45-9bc6-db83fd288245
+ref table LocalDateTable_ce97b72a-dc09-40cd-a839-0e85b1be2cfe
+
+ref cultureInfo en-US
+

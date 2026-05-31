@@ -1,0 +1,96 @@
+table 'dwh Fact_Exchange_Rates'
+	lineageTag: 10aa1d5c-378e-4195-a8a3-bcda88cb4a8d
+
+	column ExchangeRateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5db22ced-06e0-40da-a81e-ce7d1a057e43
+		summarizeBy: count
+		sourceColumn: ExchangeRateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ab2ea6a-e561-4552-9784-4d558b8ea8ac
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 738d9686-8035-4764-840b-ab6b265b97ca
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate_To_EUR
+		dataType: double
+		lineageTag: 80b6ead1-535e-42b4-8211-5247cb5e0d22
+		summarizeBy: sum
+		sourceColumn: Rate_To_EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CreationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bbcf9696-c9b8-4b60-b1f8-4a41079408c9
+		summarizeBy: none
+		sourceColumn: CreationDate
+
+		variation Variation
+			isDefault
+			relationship: 48bf0f73-9e23-461c-951a-e14c995a4d35
+			defaultHierarchy: LocalDateTable_aae9be55-a54f-493b-9a7d-a3d93d6c8f8a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModificationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 27ee6f7c-dac7-4b0c-a415-c88bd9f69893
+		summarizeBy: none
+		sourceColumn: ModificationDate
+
+		variation Variation
+			isDefault
+			relationship: ecc79802-661b-46bd-95d2-0557b1934dde
+			defaultHierarchy: LocalDateTable_c6b28965-a881-4ba0-be4d-bacfe029c536.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceSystem
+		dataType: string
+		lineageTag: 5858ceff-fafb-404f-81aa-cd804e1ae811
+		summarizeBy: none
+		sourceColumn: SourceSystem
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedBy
+		dataType: string
+		lineageTag: dad38aaa-3a94-4ffc-bf68-f30a8f03564a
+		summarizeBy: none
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh Fact_Exchange_Rates' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    EuroFuelAnalytics_DW = Source{[Name="EuroFuelAnalytics_DW"]}[Data],
+				    dwh_Fact_Exchange_Rates = EuroFuelAnalytics_DW{[Schema="dwh",Item="Fact_Exchange_Rates"]}[Data]
+				in
+				    dwh_Fact_Exchange_Rates
+
+	annotation PBI_ResultType = Table
+

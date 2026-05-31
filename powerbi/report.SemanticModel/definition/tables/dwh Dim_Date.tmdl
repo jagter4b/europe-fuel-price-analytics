@@ -1,0 +1,135 @@
+table 'dwh Dim_Date'
+	lineageTag: 5d2aae75-8059-485b-9c40-6bcbc4bbbc24
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e38d50a5-53c3-403e-b23b-5033195a27ca
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8bbe86bb-4e1b-4615-a456-b3037ac71296
+		summarizeBy: none
+		sourceColumn: CalendarDate
+
+		variation Variation
+			isDefault
+			relationship: 123a6868-87fa-4122-b930-d7858fdaddcd
+			defaultHierarchy: LocalDateTable_f3a48a1a-97db-4074-bca6-0d15cd0b2632.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CalendarMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 35c837ed-51f6-4b51-8cc8-a0761fa21f10
+		summarizeBy: sum
+		sourceColumn: CalendarMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: dd008638-77fe-43c5-8c0c-d4dd8f5b7604
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 023af5a3-4ad0-45eb-a974-6f30499b0983
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarMonthName
+		dataType: string
+		lineageTag: 879a5f6f-6f93-4bcb-8d9a-be46d25fba0a
+		summarizeBy: none
+		sourceColumn: CalendarMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: b55e9e4d-1195-4734-9ca0-9a935b14f425
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterName
+		dataType: string
+		lineageTag: bef098a0-be96-4f8d-ad3e-8bce39e595c6
+		summarizeBy: none
+		sourceColumn: QuarterName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e2034f6b-0d38-4430-b78c-cca3cc7e70f8
+		summarizeBy: none
+		sourceColumn: CreationDate
+
+		variation Variation
+			isDefault
+			relationship: df165d0c-4e49-4dad-87be-ac9b21684092
+			defaultHierarchy: LocalDateTable_180e2586-5b9a-4248-a9d5-6f85fc8aea4a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModificationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 54b939a0-5f4e-4241-af16-21cf8c369b65
+		summarizeBy: none
+		sourceColumn: ModificationDate
+
+		variation Variation
+			isDefault
+			relationship: e888f34b-cf1f-44ca-8b07-ad8ab0e8d540
+			defaultHierarchy: LocalDateTable_b4be45a3-ffe0-48c3-a428-1f8f8cf0cce4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceSystem
+		dataType: string
+		lineageTag: e033145e-e0c8-4663-bde9-a500e26ab92e
+		summarizeBy: none
+		sourceColumn: SourceSystem
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedBy
+		dataType: string
+		lineageTag: d6fd360c-9aa5-4753-9c48-ca2076949879
+		summarizeBy: none
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh Dim_Date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    EuroFuelAnalytics_DW = Source{[Name="EuroFuelAnalytics_DW"]}[Data],
+				    dwh_Dim_Date = EuroFuelAnalytics_DW{[Schema="dwh",Item="Dim_Date"]}[Data]
+				in
+				    dwh_Dim_Date
+
+	annotation PBI_ResultType = Table
+

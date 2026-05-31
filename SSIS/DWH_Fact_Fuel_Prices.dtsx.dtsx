@@ -1,0 +1,1223 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/31/2026 2:52:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-UCKMQTL"
+  DTS:CreatorName="DESKTOP-UCKMQTL\Mahmoud"
+  DTS:DTSID="{438E2330-918F-4056-9880-C3455C2E196B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{98E91271-80EC-4196-8F38-D076E876B97B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6A304A9C-9702-4185-A637-AABCF4F44F5F}"
+      DTS:ObjectName="LocalHost.EuroFuelAnalytics_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=EuroFuelAnalytics_DW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{6A304A9C-9702-4185-A637-AABCF4F44F5F}LocalHost.EuroFuelAnalytics_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load Fact_Fuel_Prices"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2B281B36-5248-47C0-8A36-13AF6F85DAFA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Fact_Fuel_Prices"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Add Metadata"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="24"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]"
+                      name="SourceSystem"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"staging.Fact_Fuel_Prices"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"staging.Fact_Fuel_Prices"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="23"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]"
+                      name="UpdatedBy"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[System::UserName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[System::UserName]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Country Dimension"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CountryKey, CountryCode FROM dwh.Dim_Country</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CountryKey, CountryCode FROM dwh.Dim_Country) [refTable]
+where [refTable].[CountryCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CountryKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CountryCode" dataType="DT_WSTR" length="2" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CountryCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input].Columns[CountryCode]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CountryCode"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CountryCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CountryCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Match Output].Columns[CountryKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Match Output].Columns[CountryKey]"
+                      name="CountryKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CountryKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Time Dimension"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DateKey, CalendarDate FROM dwh.Dim_Date</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT DateKey, CalendarDate FROM dwh.Dim_Date) [refTable]
+where [refTable].[CalendarDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarDate" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CalendarDate]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input].Columns[CalendarDate]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CalendarDate"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CalendarDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CalendarDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Fuel_Prices\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dwh].[Fact_Fuel_Prices]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Exchange_Rate_To_Euro]"
+                      cachedDataType="numeric"
+                      cachedName="Exchange_Rate_To_Euro"
+                      cachedPrecision="10"
+                      cachedScale="5"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Exchange_Rate_To_Euro]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Petrol_With_Taxes]"
+                      cachedDataType="numeric"
+                      cachedName="Petrol_With_Taxes"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_With_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_With_Taxes]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Diesel_With_Taxes]"
+                      cachedDataType="numeric"
+                      cachedName="Diesel_With_Taxes"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_With_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_With_Taxes]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Petrol_WO_Taxes]"
+                      cachedDataType="numeric"
+                      cachedName="Petrol_WO_Taxes"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_WO_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_WO_Taxes]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Diesel_WO_Taxes]"
+                      cachedDataType="numeric"
+                      cachedName="Diesel_WO_Taxes"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_WO_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_WO_Taxes]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceSystem]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SourceSystem"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UpdatedBy]"
+                      cachedDataType="wstr"
+                      cachedLength="23"
+                      cachedName="UpdatedBy"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                      lineageId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CountryKey]"
+                      cachedDataType="i4"
+                      cachedName="CountryKey"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      lineageId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Match Output].Columns[CountryKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FuelPriceKey]"
+                      dataType="i4"
+                      name="FuelPriceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      dataType="i4"
+                      name="CountryKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Exchange_Rate_To_Euro]"
+                      dataType="numeric"
+                      name="Exchange_Rate_To_Euro"
+                      precision="10"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_With_Taxes]"
+                      dataType="numeric"
+                      name="Petrol_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_With_Taxes]"
+                      dataType="numeric"
+                      name="Diesel_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Petrol_WO_Taxes]"
+                      dataType="numeric"
+                      name="Petrol_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Diesel_WO_Taxes]"
+                      dataType="numeric"
+                      name="Diesel_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreationDate]"
+                      dataType="dbTimeStamp"
+                      name="CreationDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ModificationDate]"
+                      dataType="dbTimeStamp"
+                      name="ModificationDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceSystem" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                      dataType="wstr"
+                      length="100"
+                      name="UpdatedBy" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - staging_Fact_Fuel_Prices"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    w.CountryCode,
+    w.CalendarDate,
+    NULLIF(w.Exchange_Rate_To_Euro, 0) AS Exchange_Rate_To_Euro,
+    NULLIF(w.Petrol_With_Taxes,     0) AS Petrol_With_Taxes,
+    NULLIF(w.Diesel_With_Taxes,     0) AS Diesel_With_Taxes,
+    NULLIF(wo.Petrol_Wo_Taxes,      0) AS Petrol_WO_Taxes,
+    NULLIF(wo.Diesel_Wo_Taxes,      0) AS Diesel_WO_Taxes
+FROM staging.Fact_Fuel_Prices_With_Taxes  w
+JOIN staging.Fact_Fuel_Prices_WO_Taxes   wo
+    ON  w.CountryCode  = wo.CountryCode
+    AND w.CalendarDate = wo.CalendarDate</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CountryCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[CountryCode]"
+                      length="2"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CountryCode]"
+                      name="CountryCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CalendarDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[CalendarDate]"
+                      length="10"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[CalendarDate]"
+                      name="CalendarDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Exchange_Rate_To_Euro]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Exchange_Rate_To_Euro]"
+                      name="Exchange_Rate_To_Euro"
+                      precision="10"
+                      scale="5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_With_Taxes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Petrol_With_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_With_Taxes]"
+                      name="Petrol_With_Taxes"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_With_Taxes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Diesel_With_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_With_Taxes]"
+                      name="Diesel_With_Taxes"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_WO_Taxes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Petrol_WO_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Petrol_WO_Taxes]"
+                      name="Petrol_WO_Taxes"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_WO_Taxes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Diesel_WO_Taxes]"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].Columns[Diesel_WO_Taxes]"
+                      name="Diesel_WO_Taxes"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[CountryCode]"
+                      dataType="wstr"
+                      length="2"
+                      name="CountryCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[CalendarDate]"
+                      dataType="wstr"
+                      length="10"
+                      name="CalendarDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Exchange_Rate_To_Euro]"
+                      dataType="numeric"
+                      name="Exchange_Rate_To_Euro"
+                      precision="10"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Petrol_With_Taxes]"
+                      dataType="numeric"
+                      name="Petrol_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Diesel_With_Taxes]"
+                      dataType="numeric"
+                      name="Diesel_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Petrol_WO_Taxes]"
+                      dataType="numeric"
+                      name="Petrol_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output].ExternalColumns[Diesel_WO_Taxes]"
+                      dataType="numeric"
+                      name="Diesel_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[CountryCode]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[CountryCode]"
+                      name="CountryCode" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[CalendarDate]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[CalendarDate]"
+                      name="CalendarDate" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Exchange_Rate_To_Euro]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Exchange_Rate_To_Euro]"
+                      name="Exchange_Rate_To_Euro"
+                      precision="10"
+                      scale="5" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Petrol_With_Taxes]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Petrol_With_Taxes]"
+                      name="Petrol_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Diesel_With_Taxes]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Diesel_With_Taxes]"
+                      name="Diesel_With_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Petrol_WO_Taxes]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Petrol_WO_Taxes]"
+                      name="Petrol_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Diesel_WO_Taxes]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[Diesel_WO_Taxes]"
+                      name="Diesel_WO_Taxes"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Fact_Fuel_Prices.Paths[Derived Column Output]"
+              endId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Fuel_Prices.Paths[Lookup Match Output]"
+              endId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Fuel_Prices\LKP - Time Dimension.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Fuel_Prices.Paths[Lookup Match Output1]"
+              endId="Package\Load Fact_Fuel_Prices\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Fuel_Prices\LKP - Country Dimension.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Fuel_Prices.Paths[OLE DB Source Output]"
+              endId="Package\Load Fact_Fuel_Prices\DER - Add Metadata.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="183,42"
+          Id="Package\Load Fact_Fuel_Prices"
+          TopLeft="198,38" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Fact_Fuel_Prices">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="227,42"
+          Id="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices"
+          TopLeft="206,102" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Load Fact_Fuel_Prices\DER - Add Metadata"
+          TopLeft="226,223" />
+        <EdgeLayout
+          Id="Package\Load Fact_Fuel_Prices.Paths[OLE DB Source Output]"
+          TopLeft="316.5,144">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,79"
+              Start="0,0"
+              End="0,71.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,71.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\Load Fact_Fuel_Prices\LKP - Time Dimension"
+          TopLeft="265,328" />
+        <EdgeLayout
+          Id="Package\Load Fact_Fuel_Prices.Paths[Derived Column Output]"
+          TopLeft="313.5,265">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43,63"
+              Start="0,0"
+              End="43,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.5"
+                    Point2="0,31.5"
+                    Point3="4,31.5" />
+                  <mssgle:LineSegment
+                    End="39,31.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="39,31.5"
+                    Point2="43,31.5"
+                    Point3="43,35.5" />
+                  <mssgle:LineSegment
+                    End="43,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Load Fact_Fuel_Prices\LKP - Country Dimension"
+          TopLeft="287,432" />
+        <EdgeLayout
+          Id="Package\Load Fact_Fuel_Prices.Paths[Lookup Match Output]"
+          TopLeft="356.5,370">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.5,62"
+              Start="0,0"
+              End="28.5,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27"
+                    Point2="0,31"
+                    Point3="4,31" />
+                  <mssgle:LineSegment
+                    End="24.5,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.5,31"
+                    Point2="28.5,31"
+                    Point3="28.5,35" />
+                  <mssgle:LineSegment
+                    End="28.5,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-33.94138671875,36,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load Fact_Fuel_Prices\OLE DB Destination"
+          TopLeft="291,542" />
+        <EdgeLayout
+          Id="Package\Load Fact_Fuel_Prices.Paths[Lookup Match Output1]"
+          TopLeft="385,474">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,68"
+              Start="0,0"
+              End="-8.5,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30"
+                    Point2="0,34"
+                    Point3="-4,34" />
+                  <mssgle:LineSegment
+                    End="-4.5,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,34"
+                    Point2="-8.5,34"
+                    Point3="-8.5,38" />
+                  <mssgle:LineSegment
+                    End="-8.5,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-52.44138671875,39,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Fuel_Prices\SRC - staging_Fact_Fuel_Prices">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Fuel_Prices\LKP - Time Dimension">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Fuel_Prices\LKP - Country Dimension">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Fuel_Prices\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

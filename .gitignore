@@ -1,0 +1,16 @@
+# Visual Studio local settings
+SSIS/.vs/
+SSIS/bin/
+SSIS/obj/
+*.user
+
+# SQL Server files
+*.ldf
+*.mdf
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Source data (large CSV files — not tracked in git)
+source_data/

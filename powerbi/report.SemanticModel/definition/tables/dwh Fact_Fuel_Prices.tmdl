@@ -1,0 +1,136 @@
+table 'dwh Fact_Fuel_Prices'
+	lineageTag: 232c21fe-a4d1-43d8-af5f-80f0ce07a4f7
+
+	column FuelPriceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a2f0514b-acca-4fcf-b28e-e15f2219ac05
+		summarizeBy: count
+		sourceColumn: FuelPriceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d0817455-2eba-4300-ae06-4a5545f8e3b6
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 11358528-a939-437f-84e1-c85abca56d4d
+		summarizeBy: none
+		sourceColumn: CountryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exchange_Rate_To_Euro
+		dataType: double
+		lineageTag: 072d0151-e713-42be-95f7-08251ac0d024
+		summarizeBy: sum
+		sourceColumn: Exchange_Rate_To_Euro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Petrol_With_Taxes
+		dataType: double
+		lineageTag: 0bbbd969-3bdd-42b9-8594-c1daf8ec72a7
+		summarizeBy: sum
+		sourceColumn: Petrol_With_Taxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Diesel_With_Taxes
+		dataType: double
+		lineageTag: 26290f3e-3226-4b20-b0aa-d255ad5af2c9
+		summarizeBy: sum
+		sourceColumn: Diesel_With_Taxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Petrol_WO_Taxes
+		dataType: double
+		lineageTag: 955bb0ce-1c26-414e-86c6-66443f39bb51
+		summarizeBy: sum
+		sourceColumn: Petrol_WO_Taxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Diesel_WO_Taxes
+		dataType: double
+		lineageTag: 937f64a9-6e57-44f4-b9cb-2eace8b61908
+		summarizeBy: sum
+		sourceColumn: Diesel_WO_Taxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CreationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 572e3b59-6865-4aae-9ea5-5c4a797c6582
+		summarizeBy: none
+		sourceColumn: CreationDate
+
+		variation Variation
+			isDefault
+			relationship: 056818ec-4155-4382-bd2d-84ebbc36a37e
+			defaultHierarchy: LocalDateTable_6711857b-09c8-4d45-9bc6-db83fd288245.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModificationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0daeb438-42c2-41e1-99e6-e7f2f01fd587
+		summarizeBy: none
+		sourceColumn: ModificationDate
+
+		variation Variation
+			isDefault
+			relationship: 1d0f8458-7a56-4cf9-921b-65a76c8fc009
+			defaultHierarchy: LocalDateTable_ce97b72a-dc09-40cd-a839-0e85b1be2cfe.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceSystem
+		dataType: string
+		lineageTag: 64e4c2c5-2d95-4b71-9f1a-e8bba2f7ba53
+		summarizeBy: none
+		sourceColumn: SourceSystem
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedBy
+		dataType: string
+		lineageTag: 8df7d371-c752-432d-83ff-65e8e35946ac
+		summarizeBy: none
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh Fact_Fuel_Prices' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    EuroFuelAnalytics_DW = Source{[Name="EuroFuelAnalytics_DW"]}[Data],
+				    dwh_Fact_Fuel_Prices = EuroFuelAnalytics_DW{[Schema="dwh",Item="Fact_Fuel_Prices"]}[Data]
+				in
+				    dwh_Fact_Fuel_Prices
+
+	annotation PBI_ResultType = Table
+

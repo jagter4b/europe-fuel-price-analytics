@@ -1,0 +1,84 @@
+table 'dwh Dim_Currency'
+	lineageTag: 4d82f347-ba70-4350-b92f-8d2cdf1d7d23
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7752153f-f839-48d3-b325-196a9676f76e
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyCode
+		dataType: string
+		lineageTag: c1cf85bc-1c26-41f4-80b9-76f7446214ea
+		summarizeBy: none
+		sourceColumn: CurrencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyName
+		dataType: string
+		lineageTag: f6c5a88b-ce5a-4013-a6a4-3e5e459c8e58
+		summarizeBy: none
+		sourceColumn: CurrencyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7b16ef69-d849-483f-ba8b-fb2082c998ee
+		summarizeBy: none
+		sourceColumn: CreationDate
+
+		variation Variation
+			isDefault
+			relationship: 4c697c62-67c7-4775-8561-2190c6dbb600
+			defaultHierarchy: LocalDateTable_8f3dad31-89c5-40d7-90be-8e60e4dea1b0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModificationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9606ed14-26f6-4d15-8b45-d20a9aa0f3be
+		summarizeBy: none
+		sourceColumn: ModificationDate
+
+		variation Variation
+			isDefault
+			relationship: c5fa5a9b-3eb9-481d-8f30-1de0d064e9b2
+			defaultHierarchy: LocalDateTable_de8d97cd-eb8c-4136-b13a-8558b4656cfc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceSystem
+		dataType: string
+		lineageTag: cc32c427-b311-41d5-ab3e-b1d0e43ef8f1
+		summarizeBy: none
+		sourceColumn: SourceSystem
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedBy
+		dataType: string
+		lineageTag: 17843989-39ef-4a64-83f9-f4137582f609
+		summarizeBy: none
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh Dim_Currency' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    EuroFuelAnalytics_DW = Source{[Name="EuroFuelAnalytics_DW"]}[Data],
+				    dwh_Dim_Currency = EuroFuelAnalytics_DW{[Schema="dwh",Item="Dim_Currency"]}[Data]
+				in
+				    dwh_Dim_Currency
+
+	annotation PBI_ResultType = Table
+

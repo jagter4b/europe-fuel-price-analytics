@@ -1,0 +1,79 @@
+relationship 70a9a27f-e5bb-4a35-a4e3-d9f1ad0682db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Country'.CreationDate
+	toColumn: LocalDateTable_2d68add0-8ec4-4899-95c4-fad654a9e369.Date
+
+relationship 46e3c423-fd5f-4913-9979-46a01585f23b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Country'.ModificationDate
+	toColumn: LocalDateTable_189948b0-afea-4100-91b6-f65d458c1936.Date
+
+relationship 4c697c62-67c7-4775-8561-2190c6dbb600
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Currency'.CreationDate
+	toColumn: LocalDateTable_8f3dad31-89c5-40d7-90be-8e60e4dea1b0.Date
+
+relationship c5fa5a9b-3eb9-481d-8f30-1de0d064e9b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Currency'.ModificationDate
+	toColumn: LocalDateTable_de8d97cd-eb8c-4136-b13a-8558b4656cfc.Date
+
+relationship 123a6868-87fa-4122-b930-d7858fdaddcd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Date'.CalendarDate
+	toColumn: LocalDateTable_f3a48a1a-97db-4074-bca6-0d15cd0b2632.Date
+
+relationship df165d0c-4e49-4dad-87be-ac9b21684092
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Date'.CreationDate
+	toColumn: LocalDateTable_180e2586-5b9a-4248-a9d5-6f85fc8aea4a.Date
+
+relationship e888f34b-cf1f-44ca-8b07-ad8ab0e8d540
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Dim_Date'.ModificationDate
+	toColumn: LocalDateTable_b4be45a3-ffe0-48c3-a428-1f8f8cf0cce4.Date
+
+relationship 48bf0f73-9e23-461c-951a-e14c995a4d35
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Fact_Exchange_Rates'.CreationDate
+	toColumn: LocalDateTable_aae9be55-a54f-493b-9a7d-a3d93d6c8f8a.Date
+
+relationship ecc79802-661b-46bd-95d2-0557b1934dde
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Fact_Exchange_Rates'.ModificationDate
+	toColumn: LocalDateTable_c6b28965-a881-4ba0-be4d-bacfe029c536.Date
+
+relationship 056818ec-4155-4382-bd2d-84ebbc36a37e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Fact_Fuel_Prices'.CreationDate
+	toColumn: LocalDateTable_6711857b-09c8-4d45-9bc6-db83fd288245.Date
+
+relationship 1d0f8458-7a56-4cf9-921b-65a76c8fc009
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dwh Fact_Fuel_Prices'.ModificationDate
+	toColumn: LocalDateTable_ce97b72a-dc09-40cd-a839-0e85b1be2cfe.Date
+
+relationship a1b998e4-a1ea-45d7-a0f1-eca058b2da30
+	fromColumn: 'dwh Fact_Fuel_Prices'.CountryKey
+	toColumn: 'dwh Dim_Country'.CountryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9ddc715d-3167-4bd8-b084-cd95e8559632
+	fromColumn: 'dwh Fact_Exchange_Rates'.CurrencyKey
+	toColumn: 'dwh Dim_Currency'.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 10a7d289-ad9c-4b24-856f-ad35deb42856
+	fromColumn: 'dwh Fact_Exchange_Rates'.DateKey
+	toColumn: 'dwh Dim_Date'.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship ab5fb545-30f0-4b4f-9807-ee40a620ce50
+	fromColumn: 'dwh Fact_Fuel_Prices'.DateKey
+	toColumn: 'dwh Dim_Date'.DateKey
+
+	annotation PBI_IsFromSource = FS
+

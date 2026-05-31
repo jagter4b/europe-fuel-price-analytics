@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/31/2026 3:34:34 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-UCKMQTL"
+  DTS:CreatorName="DESKTOP-UCKMQTL\Mahmoud"
+  DTS:DTSID="{F5B0EB4C-E470-4E1C-9396-ADCDDE4744CE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{53BA25D2-FC69-4553-9681-912BCF7C23A1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{80F1F116-246B-4164-A5E5-CE8D2C3E8492}"
+      DTS:ObjectName="LocalHost.EuroFuelAnalytics_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=EuroFuelAnalytics_DW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{80F1F116-246B-4164-A5E5-CE8D2C3E8492}LocalHost.EuroFuelAnalytics_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load Fact_Exchange_Rates"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0A6DB66C-3DD0-40AB-92FC-ADFF400F095A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Fact_Exchange_Rates"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Add Metadata"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="27"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]"
+                      name="SourceSystem"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"staging.Fact_Exchange_Rates"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"staging.Fact_Exchange_Rates"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="23"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]"
+                      name="UpdatedBy"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[System::UserName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[System::UserName]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DEST - dwh_Fact_Exchange_Rates INSERT"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dwh].[Fact_Exchange_Rates]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].Columns[Rate_To_EUR]"
+                      cachedDataType="numeric"
+                      cachedName="Rate_To_EUR"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[Rate_To_EUR]"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[Rate_To_EUR]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].Columns[SourceSystem]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="SourceSystem"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[SourceSystem]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].Columns[UpdatedBy]"
+                      cachedDataType="wstr"
+                      cachedLength="23"
+                      cachedName="UpdatedBy"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                      lineageId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output].Columns[UpdatedBy]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyKey]"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Match Output].Columns[CurrencyKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[ExchangeRateKey]"
+                      dataType="i4"
+                      name="ExchangeRateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyKey]"
+                      dataType="i4"
+                      name="CurrencyKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[Rate_To_EUR]"
+                      dataType="numeric"
+                      name="Rate_To_EUR"
+                      precision="18"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[CreationDate]"
+                      dataType="dbTimeStamp"
+                      name="CreationDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[ModificationDate]"
+                      dataType="dbTimeStamp"
+                      name="ModificationDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[SourceSystem]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceSystem" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input].ExternalColumns[UpdatedBy]"
+                      dataType="wstr"
+                      length="100"
+                      name="UpdatedBy" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Currency Dimension"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CurrencyKey, CurrencyCode FROM dwh.Dim_Currency</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CurrencyKey, CurrencyCode FROM dwh.Dim_Currency) [refTable]
+where [refTable].[CurrencyCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CurrencyCode" dataType="DT_WSTR" length="3" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CurrencyCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input].Columns[CurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="CurrencyCode"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CurrencyCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CurrencyCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      name="CurrencyKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CurrencyKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Time Dimension"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DateKey, CalendarDate FROM dwh.Dim_Date</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT DateKey, CalendarDate FROM dwh.Dim_Date) [refTable]
+where [refTable].[CalendarDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarDate" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CalendarDate]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input].Columns[CalendarDate]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CalendarDate"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CalendarDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CalendarDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - staging_Fact_Exchange_Rates (UNPIVOT)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CalendarDate,
+    CurrencyCode,
+    TRY_CAST(Rate AS DECIMAL(18, 6)) AS Rate_To_EUR
+FROM (
+    SELECT
+        CalendarDate,
+        [BGN], [CZK], [DKK], [HRK], [HUF], [LTL], [LVL], [PLN], [RON], [SEK],
+        [CHF], [GBP], [NOK], [RUB],
+        [AUD], [BRL], [CAD], [CNY], [HKD], [INR], [JPY], [KRW], [MXN], [NZD],
+        [SGD], [USD], [ZAR]
+    FROM staging.Fact_Exchange_Rates
+    WHERE CalendarDate &gt;= '2005-01-01'
+) AS src
+UNPIVOT (
+    Rate FOR CurrencyCode IN (
+        [BGN], [CZK], [DKK], [HRK], [HUF], [LTL], [LVL], [PLN], [RON], [SEK],
+        [CHF], [GBP], [NOK], [RUB],
+        [AUD], [BRL], [CAD], [CNY], [HKD], [INR], [JPY], [KRW], [MXN], [NZD],
+        [SGD], [USD], [ZAR]
+    )
+) AS unpvt
+WHERE Rate &lt;&gt; 'N/A'
+  AND ISNULL(Rate, '') &lt;&gt; ''</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.EuroFuelAnalytics_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CalendarDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[CalendarDate]"
+                      length="10"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CalendarDate]"
+                      name="CalendarDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CurrencyCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[CurrencyCode]"
+                      length="128"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[CurrencyCode]"
+                      name="CurrencyCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[Rate_To_EUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[Rate_To_EUR]"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].Columns[Rate_To_EUR]"
+                      name="Rate_To_EUR"
+                      precision="18"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[CalendarDate]"
+                      dataType="wstr"
+                      length="10"
+                      name="CalendarDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[CurrencyCode]"
+                      dataType="wstr"
+                      length="128"
+                      name="CurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output].ExternalColumns[Rate_To_EUR]"
+                      dataType="numeric"
+                      name="Rate_To_EUR"
+                      precision="18"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[CalendarDate]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[CalendarDate]"
+                      name="CalendarDate" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[CurrencyCode]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[CurrencyCode]"
+                      name="CurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[Rate_To_EUR]"
+                      dataType="numeric"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[Rate_To_EUR]"
+                      name="Rate_To_EUR"
+                      precision="18"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Fact_Exchange_Rates.Paths[Derived Column Output]"
+              endId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Exchange_Rates.Paths[Lookup Match Output]"
+              endId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Exchange_Rates\LKP - Time Dimension.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Exchange_Rates.Paths[Lookup Match Output1]"
+              endId="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Exchange_Rates.Paths[OLE DB Source Output]"
+              endId="Package\Load Fact_Exchange_Rates\DER - Add Metadata.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT).Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Load Fact_Exchange_Rates"
+          TopLeft="193,116" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Fact_Exchange_Rates">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="307,42"
+          Id="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT)"
+          TopLeft="209,75" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Load Fact_Exchange_Rates\DER - Add Metadata"
+          TopLeft="295,182" />
+        <EdgeLayout
+          Id="Package\Load Fact_Exchange_Rates.Paths[OLE DB Source Output]"
+          TopLeft="362.5,117">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20,65"
+              Start="0,0"
+              End="20,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.5"
+                    Point2="0,32.5"
+                    Point3="4,32.5" />
+                  <mssgle:LineSegment
+                    End="16,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16,32.5"
+                    Point2="20,32.5"
+                    Point3="20,36.5" />
+                  <mssgle:LineSegment
+                    End="20,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\Load Fact_Exchange_Rates\LKP - Time Dimension"
+          TopLeft="325,279" />
+        <EdgeLayout
+          Id="Package\Load Fact_Exchange_Rates.Paths[Derived Column Output]"
+          TopLeft="382.5,224">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34,55"
+              Start="0,0"
+              End="34,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="30,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30,27.5"
+                    Point2="34,27.5"
+                    Point3="34,31.5" />
+                  <mssgle:LineSegment
+                    End="34,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="201,42"
+          Id="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension"
+          TopLeft="312,376" />
+        <EdgeLayout
+          Id="Package\Load Fact_Exchange_Rates.Paths[Lookup Match Output]"
+          TopLeft="414.5,321">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55"
+              Start="0,0"
+              End="0,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,17.9453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="282,42"
+          Id="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT"
+          TopLeft="387,490" />
+        <EdgeLayout
+          Id="Package\Load Fact_Exchange_Rates.Paths[Lookup Match Output1]"
+          TopLeft="412.5,418">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="115.5,72"
+              Start="0,0"
+              End="115.5,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32"
+                    Point2="0,36"
+                    Point3="4,36" />
+                  <mssgle:LineSegment
+                    End="111.5,36" />
+                  <mssgle:CubicBezierSegment
+                    Point1="111.5,36"
+                    Point2="115.5,36"
+                    Point3="115.5,40" />
+                  <mssgle:LineSegment
+                    End="115.5,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="9.55861328125,41,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Exchange_Rates\SRC - staging_Fact_Exchange_Rates (UNPIVOT)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Exchange_Rates\LKP - Time Dimension">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Exchange_Rates\LKP - Currency Dimension">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Fact_Exchange_Rates\DEST - dwh_Fact_Exchange_Rates INSERT">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
