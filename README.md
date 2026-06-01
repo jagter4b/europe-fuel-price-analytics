@@ -9,8 +9,7 @@ An end-to-end **Data Engineering and Business Intelligence** project that analyz
 - Compare **petrol vs diesel prices** over time across Europe
 - Observe the impact of **historical events** (e.g. 2008 financial crisis, COVID-19, energy crisis) on fuel prices
 - Analyze prices **with and without taxes** to understand the role of taxation in European fuel costs
-- Study how **exchange rate fluctuations** affect the perceived cost of fuel across non-Euro countries
-- Cover a comprehensive scope: **27 countries**, **28 currencies**, **2005–2026**
+
 
 ---
 
@@ -270,5 +269,20 @@ SSIS/DWH_Fact_Exchange_Rates.dtsx
 
 **5. Connect Power BI**
 Open Power BI Desktop → Get Data → SQL Server → `EuroFuelAnalytics_DW` → import `dwh.*` tables.
+
+---
+
+## 📊 Power BI Dashboard: Europe Fuel Analytics
+
+An interactive, single-page dashboard comparing fuel price dynamics across 27 European countries from 2005 to 2026:
+
+*   **Year-over-Year Petrol Price Growth (%):** Measures the relative annual rate of change in pump prices to capture relative inflation trends and major economic shocks across borders.
+*   **Average Petrol Prices (With Taxes):** Measures the absolute consumer-facing retail price of petrol to compare the actual out-of-pocket costs across nations.
+*   **Average Petrol Prices (Without Taxes):** Measures the base wholesale fuel cost excluding taxes, demonstrating that wholesale prices are nearly identical across Europe and that retail cost disparities are driven entirely by domestic tax policies.
+
+---
+
+### 📷 Dashboard Preview
+![Europe Fuel Price Analytics Dashboard](docs/dashboard.png)
 
 
