@@ -280,9 +280,6 @@ An interactive, single-page dashboard comparing fuel price dynamics across 27 Eu
 *   **Average Petrol Prices (With Taxes):** Measures the absolute consumer-facing retail price of petrol to compare the actual out-of-pocket costs across nations.
 *   **Average Petrol Prices (Without Taxes):** Measures the base wholesale fuel cost excluding taxes, demonstrating that wholesale prices are nearly identical across Europe and that retail cost disparities are driven entirely by domestic tax policies.
 
----
-
-### 📷 Dashboard Preview
 ![Europe Fuel Price Analytics Dashboard](docs/dashboard.png)
 
 
